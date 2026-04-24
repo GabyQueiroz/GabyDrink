@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Drinkly | Pedidos de Drinks</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Drink app para atendimento e gestão</p>
+        <h1>Seu cardápio com pedidos e uma ajuda de IA para quem está indeciso.</h1>
+        <p class="hero-text">
+          O cliente escolhe o drink, informa o nível de açúcar e, se quiser, recebe uma sugestão inteligente baseada no gosto.
+        </p>
+        <div class="hero-badges">
+          <span>8 drinks no cardápio</span>
+          <span>Sugestão inteligente</span>
+          <span>Painel do admin</span>
+        </div>
+      </div>
+
+      <aside class="hero-card">
+        <p class="card-title">Cardápio da casa</p>
+        <ul id="menu-list" class="menu-list"></ul>
+      </aside>
+    </header>
+
+    <main class="content-grid">
+      <section class="panel customer-panel">
+        <div class="panel-heading">
+          <p class="section-kicker">Área do cliente</p>
+          <h2>Faça seu pedido</h2>
+        </div>
+
+        <form id="order-form" class="form-grid">
+          <label>
+            Nome
+            <input type="text" id="customer-name" name="customerName" placeholder="Digite seu nome" required>
+          </label>
+
+          <label>
+            Drink
+            <select id="drink-select" name="drink" required></select>
+          </label>
+
+          <fieldset class="sugar-fieldset">
+            <legend>Como você gosta do açúcar?</legend>
+            <div class="sugar-options" id="sugar-options"></div>
+          </fieldset>
+
+          <label class="full-width">
+            Observação
+            <textarea id="notes" name="notes" rows="3" placeholder="Ex.: caprichar no gelo, sem canudo, etc."></textarea>
+          </label>
+
+          <button type="submit" class="primary-btn">Enviar pedido</button>
+        </form>
+
+        <div id="order-feedback" class="feedback" aria-live="polite"></div>
+      </section>
+
+      <section class="panel ai-panel">
+        <div class="panel-heading">
+          <p class="section-kicker">Espaço com IA</p>
+          <h2>Não sabe qual drink pedir?</h2>
+        </div>
+
+        <form id="ai-form" class="form-grid">
+          <label>
+            Você prefere um sabor...
+            <select id="taste-profile" required>
+              <option value="">Selecione</option>
+              <option value="mais doce">Mais doce</option>
+              <option value="equilibrado">Equilibrado</option>
+              <option value="menos doce">Menos doce</option>
+              <option value="mais cítrico">Mais cítrico</option>
+            </select>
+          </label>
+
+          <label>
+            Base que combina mais com você
+            <select id="spirit-profile" required>
+              <option value="">Selecione</option>
+              <option value="cachaca">Cachaça</option>
+              <option value="gin">Gin</option>
+              <option value="vodka">Vodka</option>
+              <option value="aperitivo">Aperitivo leve</option>
+              <option value="pisco">Pisco</option>
+              <option value="sem preferencia">Sem preferência</option>
+            </select>
+          </label>
+
+          <label>
+            Açúcar ideal
+            <select id="ai-sugar" required>
+              <option value="">Selecione</option>
+              <option value="mais açúcar">Mais açúcar</option>
+              <option value="normal">Normal</option>
+              <option value="menos açúcar">Menos açúcar</option>
+              <option value="sem açúcar">Sem açúcar</option>
+            </select>
+          </label>
+
+          <button type="submit" class="secondary-btn">Receber sugestão</button>
+        </form>
+
+        <article id="ai-result" class="ai-result">
+          <p class="result-placeholder">A IA da casa vai sugerir um drink do cardápio com base no seu gosto.</p>
+        </article>
+      </section>
+
+      <section class="panel admin-panel">
+        <div class="panel-heading admin-heading">
+          <div>
+            <p class="section-kicker">Área do admin</p>
+            <h2>Pedidos recebidos</h2>
+          </div>
+          <div class="admin-actions">
+            <button id="export-orders" type="button" class="ghost-btn">Exportar JSON</button>
+            <button id="clear-orders" type="button" class="ghost-btn danger">Limpar pedidos</button>
+          </div>
+        </div>
+
+        <div class="admin-toolbar">
+          <label>
+            Filtrar por drink
+            <select id="admin-filter"></select>
+          </label>
+          <div class="admin-stats">
+            <span id="orders-count">0 pedidos</span>
+          </div>
+        </div>
+
+        <div id="orders-empty" class="empty-state">
+          Nenhum pedido ainda. Quando alguém enviar um drink, ele aparece aqui.
+        </div>
+
+        <div id="orders-list" class="orders-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
